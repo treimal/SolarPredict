@@ -1,3 +1,14 @@
-pytest>=8.0
-pytest-asyncio>=0.23
 astral>=3.2
+pytest-homeassistant-custom-component
+aiohttp
+
+# pytest/pytest-asyncio are intentionally unpinned here: they must resolve to
+# whatever pytest-homeassistant-custom-component itself requires, not an
+# independently chosen version.
+
+# Note: pytest-homeassistant-custom-component pulls in `homeassistant`,
+# whose runner.py imports the Unix-only `fcntl` module unconditionally.
+# The HA-core-dependent tests (test_config_flow.py, test_integration.py)
+# only run on Linux/macOS or inside a container/WSL — not native Windows.
+# test_forecast_engine.py and test_weather.py have no such dependency and
+# run anywhere.

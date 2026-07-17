@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SolarPredict einrichten",
+        "description": "Standort der Anlage. Standardwerte kommen aus deiner Home-Assistant-Konfiguration.",
+        "data": {
+          "name": "Name",
+          "latitude": "Breitengrad",
+          "longitude": "Längengrad",
+          "elevation": "Höhe über NN (m)"
+        }
+      },
+      "array": {
+        "title": "PV-Anlage hinzufügen",
+        "description": "Eine Teilanlage (z.B. eine Dachseite). Mehrere Ausrichtungen können nacheinander hinzugefügt werden.",
+        "data": {
+          "array_name": "Name der Teilanlage",
+          "peak_power_kw": "Peak-Leistung (kWp)",
+          "tilt_deg": "Neigung (Grad, 0=flach)",
+          "azimuth_deg": "Ausrichtung (Grad, 180=Süd)",
+          "temperature_coefficient": "Temperaturkoeffizient (Anteil/°C)",
+          "noct_celsius": "NOCT (°C)",
+          "system_loss_factor": "Systemverluste (Anteil, 0-0.6)",
+          "albedo": "Bodenalbedo",
+          "add_another_array": "Weitere Teilanlage hinzufügen?"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Diese Instanz ist bereits konfiguriert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_power": { "name": "Aktuelle Leistung" },
+      "energy_today": { "name": "Ertrag heute" },
+      "energy_tomorrow": { "name": "Ertrag morgen" },
+      "forecast": { "name": "Prognosekurve" }
+    }
+  }
+}

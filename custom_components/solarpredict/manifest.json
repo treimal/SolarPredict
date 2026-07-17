@@ -1,0 +1,11 @@
+{
+  "domain": "solarpredict",
+  "name": "SolarPredict",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": ["astral>=3.2"],
+  "version": "0.1.0"
+}

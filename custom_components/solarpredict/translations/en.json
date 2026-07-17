@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up SolarPredict",
+        "description": "Location of the system. Defaults come from your Home Assistant configuration.",
+        "data": {
+          "name": "Name",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "elevation": "Elevation (m)"
+        }
+      },
+      "array": {
+        "title": "Add a PV array",
+        "description": "One sub-array (e.g. one roof face). Add more with different orientations one after another.",
+        "data": {
+          "array_name": "Array name",
+          "peak_power_kw": "Peak power (kWp)",
+          "tilt_deg": "Tilt (degrees, 0=flat)",
+          "azimuth_deg": "Azimuth (degrees, 180=south)",
+          "temperature_coefficient": "Temperature coefficient (fraction/°C)",
+          "noct_celsius": "NOCT (°C)",
+          "system_loss_factor": "System losses (fraction, 0-0.6)",
+          "albedo": "Ground albedo",
+          "add_another_array": "Add another array?"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This instance is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_power": { "name": "Current power" },
+      "energy_today": { "name": "Energy today" },
+      "energy_tomorrow": { "name": "Energy tomorrow" },
+      "forecast": { "name": "Forecast curve" }
+    }
+  }
+}
