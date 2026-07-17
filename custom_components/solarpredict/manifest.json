@@ -1,11 +1,13 @@
 {
   "domain": "solarpredict",
   "name": "SolarPredict",
-  "codeowners": [],
+  "codeowners": ["@treimal"],
   "config_flow": true,
   "dependencies": [],
+  "documentation": "https://github.com/treimal/SolarPredict",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/treimal/SolarPredict/issues",
   "requirements": ["astral>=3.2"],
   "version": "0.1.0"
 }
