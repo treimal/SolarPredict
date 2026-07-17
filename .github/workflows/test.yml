@@ -1,0 +1,21 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Two separate installs on purpose: resolving pytest-homeassistant-custom-component
+      # together with an unpinned aiohttp in one pass makes pip's resolver backtrack into
+      # old, incompatible homeassistant/numpy versions. See README's Development section.
+      - run: pip install pytest-homeassistant-custom-component
+      - run: pip install aiohttp astral
+      - run: pytest tests/ -q
